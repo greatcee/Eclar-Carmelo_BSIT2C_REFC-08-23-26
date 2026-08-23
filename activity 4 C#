@@ -1,0 +1,82 @@
+using System;
+
+class Program
+{
+    // Exact requested dimensions
+    const int width = 63;
+    const int height = 31;
+
+    static void Main()
+    {
+        // Define center coordinates
+        double cx = width / 2.0;
+        double cy = height / 2.0;
+
+        // Generate the 10 vertices of a 5-pointed star (alternating outer and inner points)
+        Point[] starPoints = new Point[10];
+        for (int i = 0; i < 5; i++)
+        {
+            // Outer point angle (starting from the top point pointing straight up)
+            double outerAngle = i * 2 * Math.PI / 5 - Math.PI / 2;
+            double outerRadius = Math.Min(cx, cy * 2) * 0.9;
+            starPoints[i * 2] = new Point(
+                cx + outerRadius * Math.Cos(outerAngle),
+                cy + (outerRadius / 2.1) * Math.Sin(outerAngle) // Compresses vertical scale for character aspect ratio
+            );
+
+            // Inner point angle (nested between outer vertices)
+            double innerAngle = outerAngle + Math.PI / 5;
+            double innerRadius = outerRadius * 0.38;
+            starPoints[i * 2 + 1] = new Point(
+                cx + innerRadius * Math.Cos(innerAngle),
+                cy + (innerRadius / 2.1) * Math.Sin(innerAngle)
+            );
+        }
+
+        // Render the grid row by row
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (IsPointInPolygon(x, y, starPoints))
+                {
+                    Console.Write("*");
+                }
+                else
+                {
+                    Console.Write(" ");
+                }
+            }
+            Console.WriteLine();
+        }
+    }
+
+    // Ray-casting algorithm to detect if an (X, Y) coordinate is inside the star boundaries
+    static bool IsPointInPolygon(double x, double y, Point[] polygon)
+    {
+        bool isInside = false;
+        int count = polygon.Length;
+        
+        for (int i = 0, j = count - 1; i < count; j = i++)
+        {
+            if (((polygon[i].Y > y) != (polygon[j].Y > y)) &&
+                (x < (polygon[j].X - polygon[i].X) * (y - polygon[i].Y) / (polygon[j].Y - polygon[i].Y) + polygon[i].X))
+            {
+                isInside = !isInside;
+            }
+        }
+        return isInside;
+    }
+
+    // Simple structural layout to hold vertex coordinates
+    struct Point
+    {
+        public double X;
+        public double Y;
+        public Point(double x, double y)
+        {
+            X = x;
+            Y = y;
+        }
+    }
+}
