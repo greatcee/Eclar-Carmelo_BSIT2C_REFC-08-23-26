@@ -1,0 +1,22 @@
+using System;
+
+namespace UserProfileApp
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string name = "manilaminds";
+            int age = 2024; 
+            double price = 350.5; 
+            string grade = "clothing brand"; 
+            bool isStudent = true;
+
+            Console.WriteLine("follow the page on ig, fb? " + name);
+            Console.WriteLine("est? " + age);
+            Console.WriteLine("downpayment boss is only " + price);
+            Console.WriteLine("buy now on manilaminds: " + grade);
+            Console.WriteLine("Is student? " + isStudent);
+        }
+    }
+}
