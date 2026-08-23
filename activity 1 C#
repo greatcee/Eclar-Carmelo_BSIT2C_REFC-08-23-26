@@ -1,0 +1,17 @@
+using System;
+
+class Program 
+{ 
+    static void Main() 
+    { 
+        int userAge = 420; 
+        string userName = "My name is,  tucee"; 
+        bool isAccountActive = true; 
+        double accountBalance = 4200.99; 
+
+        //Combine all variables into a single sentence
+		Console.Writeline($"{userName} Im {userAge} years old,
+		I bought a manilaminds shirt for 4200.99 pesos the name of the store is 
+		{isAccountActive} the pesos is have left is ${accountBalance}. ");
+	}
+}
