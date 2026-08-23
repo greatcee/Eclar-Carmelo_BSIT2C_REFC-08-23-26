@@ -1,0 +1,17 @@
+using System;
+
+class Program 
+{ 
+    static void Main() 
+    { 
+        int userAge = 420; 
+        string userName = "tucee"; 
+        bool isAccountActive = true; 
+        double accountBalance = 4200.99; 
+
+        Console.WriteLine("User name: " + userName); 
+        Console.WriteLine("User Age: " + userAge); 
+        Console.WriteLine("Active Status: " + isAccountActive); 
+        Console.WriteLine("balance: $" + accountBalance); 
+    } 
+}
